@@ -25,14 +25,16 @@ module Decanter
 
       # convert from a class or symbol to a string and concat 'Parser'
       def klass_or_sym_to_str(klass_or_sym)
-        case klass_or_sym
-        when Class
-          klass_or_sym.name
-        when Symbol
-          symbol_to_string(klass_or_sym)
-        else
-          raise ArgumentError.new("cannot lookup parser for #{klass_or_sym} with class #{klass_or_sym.class}")
-        end.concat('Parser')
+        base =
+          case klass_or_sym
+          when Class
+            klass_or_sym.name
+          when Symbol
+            symbol_to_string(klass_or_sym)
+          else
+            raise ArgumentError.new("cannot lookup parser for #{klass_or_sym} with class #{klass_or_sym.class}")
+          end
+        "#{base}Parser"
       end
 
       # convert from a string to a constant
