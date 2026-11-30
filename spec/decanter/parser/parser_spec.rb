@@ -53,5 +53,15 @@ describe Decanter::Parser do
         CheckInFieldDataParser
       ]
     end
+
+    it 'looks up the parser for a class' do
+      stub_const('Bar', Class.new)
+
+      expect(Decanter::Parser.parsers_for(Bar)).to eq [
+        Decanter::Parser::DateParser,
+        Decanter::Parser::FloatParser,
+        BarParser
+      ]
+    end
   end
 end
